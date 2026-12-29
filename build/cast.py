@@ -1,0 +1,51 @@
+"""The five characters as data."""
+import numpy as np
+def T(**k): return k
+CAST = {
+ 'hero': dict(over={'arms/*-upperarm-muscle-incr': 1.3, 'arms/*-upperarm-shoulder-muscle-incr': .7, 'arms/*-lowerarm-muscle-incr': 1.2, 'torso/torso-muscle-pectoral-incr': 1.2, 'stomach/stomach-tone-incr': 1.6, 'torso/torso-muscle-dorsi-incr': .6}, height=1.84, torso=dict(chest=1., abs=1.), head=1.05, arm=24, leg=.15,
+   face=dict(soft=8, eye=1.06, lipv=.62, nosed=1.12, bake=dict(eyebig=1.5, wide_L=.45, wide_R=.45, smile=.30), nosex=1.00, spread=1.06, bridge=0.05, prof=dict(nose=.50, mouth=.40, chin=.36, deep=.10), fit=dict(nose=.64, mouth=.94, chin=1.84, top=1.66, mouthw=.92, face=2.20, jaw=1.94), bumps=[('eye', -.05, .30, .40, .13, .05, 0), ('chin', 0, .12, .28, .14, .04, 0)]),
+   brow=dict(z=.98, th=.40, tilt=.20, arch=.14, drop=.12, len=2.75, x0=-.98, col=('#0d0908', '#1c1310'), n=2200), lash=dict(n=40, len=.32, nlo=14, lenlo=.12), iris=dict(col='#4b2a15', size=.58),
+   skinx=dict(red=.45, lipc='#a55a45', lipw=.55, rough=.42, muscle=.10), hair=dict(col='#070504', col2='#1d130e', root='#120d0b'),
+   macro=dict(gender=1., age=.52, muscle=.98, weight=.52, proportions=.9, cupsize=.3, firmness=.5),
+   targets={'eyes/*-eye-scale-incr': .5, 'eyes/*-eye-height2-incr': .3, 'chin/chin-width-incr': .55, 'chin/chin-prominent-incr': .35, 'chin/chin-height-incr': .2, 'head/head-square': .35, 'neck/neck-scale-horiz-incr': .5, 'neck/neck-scale-depth-incr': .3,
+     'torso/torso-vshape-incr': .6, 'torso/torso-muscle-pectoral-incr': .6, 'torso/torso-muscle-dorsi-incr': .5, 'stomach/stomach-tone-incr': .9, 'arms/*-upperarm-shoulder-muscle-incr': .7, 'arms/*-upperarm-muscle-incr': .7, 'arms/*-lowerarm-muscle-incr': .5,
+     'nose/nose-scale-horiz-incr': .15, 'nose/nose-hump-decr': .3, 'mouth/mouth-scale-horiz-incr': .25, 'mouth/mouth-angles-up': .35, 'cheek/*-cheek-bones-incr': .4, 'nose/nose-flaring-decr':.3},
+   skin='#b27956'),
+ 'maiden': dict(over={'torso/measure-shoulder-dist-decr': 1.0, 'torso/measure-waist-circ-decr': .6}, height=1.63, scarf=False, flower=1, teeth=.58, teethback=.007, head=1.17, headcut=True, arm=24, leg=.072,
+   face=dict(blink=1.38, chinw=.8, neckw=.9, soft=20, eye=1.10, eyeback=1.0, lipv=.60, nosed=.8, bake=dict(eyebig=1.0, eyetall=.12, wide_L=.04, wide_R=.04, smile=.25), nosex=0.98, spread=.955, bridge=0.02, prof=dict(nose=.22, mouth=.08, chin=.13, deep=.07), lipd=.0, fit=dict(nose=.52, mouth=.80, chin=1.27, top=1.64, mouthw=.68, face=2.06, jaw=1.72)),
+   brow=dict(z=1.45, th=.17, tilt=.0, arch=.12, drop=.10, len=1.65, x0=-.78, col=('#3a2518', '#5a3d2c'), n=760, rad=.00012), lash=dict(n=64, len=.30, nlo=0, rad=.00030, line=.0034, linec='#1c110d'), iris=dict(col='#3a1f10', size=.60),
+   skinx=dict(rim=.0, red=.42, blush=(.80, -.30, 1.15, .80), nosered=.08, redc='#e8707a', lipc='#d9727a', lipw=.68, rough=.48, liprough=.25, sss=.30), hair=dict(col='#0b0705', col2='#1e120c', root='#0f0906'),
+   macro=dict(gender=0., age=.5, muscle=.42, weight=.31, proportions=.85, cupsize=.5, firmness=.8),
+   targets={'eyes/*-eye-scale-incr': .5, 'eyes/*-eye-height2-incr': .6, 'eyes/*-eye-corner2-up': .30, 'nose/nose-scale-horiz-decr': .2, 'nose/nose-volume-decr': .0, 'nose/nose-point-up': .0, 'nose/nose-point-width-incr': .5, 'nose/nose-flaring-decr': .4, 'chin/chin-width-decr': .6, 'chin/chin-triangle': .5, 'chin/chin-bones-decr': .2, 'head/head-oval': .4, 'head/head-round': .1, 'cheek/*-cheek-volume-incr': .5, 'eyes/*-eye-bag-decr': .8, 'nose/nose-scale-vert-decr': .35, 'mouth/mouth-cupidsbow-incr': .3, 'mouth/mouth-lowerlip-height-decr': .4,
+     'mouth/mouth-scale-horiz-decr': .3, 'mouth/mouth-upperlip-volume-decr': .3, 'mouth/mouth-angles-up': .75, 'neck/neck-scale-horiz-decr': .3, 'hip/hip-scale-horiz-decr': .6},
+   skin='#d2a995'),
+ 'friend': dict(over={'torso/measure-shoulder-dist-decr': 1.0}, height=1.76, head=1.16, headcut=True, arm=24, leg=.13, lift=.016,
+   face=dict(neckw=.5, ear=1.30, soft=9, eye=1.10, eyeback=1.0, lipv=.52, nosed=.88, bake=dict(eyebig=1.2, wide_L=.12, wide_R=.12, smile=.30), nosex=.93, spread=1.0, bridge=0.03, prof=dict(nose=.29, mouth=.15, chin=.20, deep=.10), fit=dict(nose=.51, mouth=.86, chin=1.39, top=1.66, mouthw=.96, face=2.02, jaw=1.68), bumps=[('eye', .10, -.55, .45, .38, .02, .0), ('eye', -.05, .30, .40, .13, .04, 0)]),
+   brow=dict(z=.80, th=.27, tilt=.26, arch=.20, drop=.30, len=2.65, x0=-1.05, col=('#120d0a', '#2a1c14'), n=2300), lash=dict(n=56, len=.24, nlo=10, lenlo=.1, line=.0022), iris=dict(col='#140a04', size=.63),
+   skinx=dict(red=.45, lipc='#b5604c', lipw=.5, rough=.46, freckle=.45, sss=.34), hair=dict(col='#060302', col2='#170d08', root='#0c0806'),
+   macro=dict(gender=1., age=.5, muscle=.80, weight=.32, proportions=.7, cupsize=.3, firmness=.5),
+   targets={'eyes/*-eye-scale-incr': .5, 'eyes/*-eye-height2-incr': .35, 'nose/nose-scale-horiz-incr': .0, 'nose/nose-point-width-incr': .0, 'nose/nose-hump-decr': .4, 'nose/nose-point-up': .5, 'head/head-square': .0, 'arms/*-upperarm-muscle-incr': 1.0, 'arms/*-lowerarm-muscle-incr': .8, 'arms/*-upperarm-shoulder-muscle-incr': .5, 'torso/torso-muscle-pectoral-incr': .5, 'chin/chin-width-incr': .1, 'neck/neck-scale-horiz-incr': .15, 'mouth/mouth-scale-horiz-incr': .2, 'mouth/mouth-angles-up': .7, 'mouth/mouth-scale-vert-decr': .3,
+     'ears/*-ear-scale-incr': .2, 'ears/*-ear-wing-incr': .4, 'cheek/*-cheek-bones-incr': .0, 'head/head-rectangular': .10, 'head/head-oval': .25, 'torso/torso-vshape-incr': .35, 'neck/neck-scale-vert-decr': .6, 'cheek/*-cheek-volume-decr': .15, 'eyes/*-eye-bag-decr': .8},
+   skin='#bd8e72'),
+ 'elder': dict(over={'torso/measure-shoulder-dist-decr': .5}, height=1.68, torso=dict(chest=.35, ribs=1.), head=1.18, arm=26, leg=.13, lift=.016,
+   face=dict(eye=1.08, lipv=.45, nosed=1.26, bake=dict(eyebig=2.0, wide_L=.15, wide_R=.15, smile=.65), nosex=1.25, spread=1.05, bridge=0.06, ear=1.42, prof=dict(nose=.46, mouth=.16, chin=.12, deep=.12), fit=dict(nose=.70, mouth=.97, chin=1.62, top=1.86, mouthw=1.14, face=2.14, jaw=1.62), bumps=[('eye', .10, -.40, .26, .15, .09, .03, .03), ('eye', -.05, .30, .40, .13, .09, -.03), ('chin', 0, .14, .20, .13, .07, 0), ('mouth', .72, -.05, .16, .3, -.05, 0)]), wrinkle=1.15,
+   beard=dict(col=('#4a4542', '#a9a29b')), brow=dict(z=0.98, th=.40, tilt=.75, arch=.22, drop=.15, len=2.35, x0=-1.05, col=('#1b1817', '#6d6762'), n=1700, hl=.75), lash=dict(n=22, len=.18, nlo=0), iris=dict(col='#3a2415', size=.52),
+   skinx=dict(red=.6, lipc='#8f4a35', lipw=.45, rough=.40, spots=.55, stubble=.25), hair=dict(col='#2a2725', col2='#8a837d', root='#6d625a'),
+   macro=dict(gender=1., age=.86, muscle=.52, weight=.14, proportions=.35, cupsize=.3, firmness=.5),
+   targets={'eyes/*-eye-scale-incr': .5, 'eyes/*-eye-height2-incr': .1, 'nose/nose-scale-horiz-incr': .75, 'nose/nose-scale-depth-incr': .5, 'nose/nose-point-width-incr': .8, 'nose/nose-volume-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-flaring-incr': .4, 'chin/chin-width-decr': .5, 'chin/chin-prominent-incr': .4, 'chin/chin-height-incr': .3, 'head/head-invertedtriangular': .5,
+     'mouth/mouth-scale-horiz-incr': 1., 'mouth/mouth-angles-up': .9, 'mouth/mouth-scale-vert-decr': .5, 'mouth/mouth-laugh-lines-in': .5, 'ears/*-ear-scale-incr': .4, 'ears/*-ear-wing-incr': .8, 'cheek/*-cheek-volume-decr': .7, 'cheek/*-cheek-bones-incr': .9, 'neck/neck-scale-horiz-decr': .3, 'forehead/forehead-scale-vert-incr': .5},
+   skin='#a86c4b'),
+ 'madam': dict(over={'torso/measure-waist-circ-decr': .8, 'torso/measure-shoulder-dist-decr': 1.5, 'arms/*-upperarm-fat-decr': 1.3, 'arms/*-lowerarm-fat-decr': .8}, height=1.62, teeth=.72, head=1.07, arm=24, leg=.075, lift=.010, heel=24,
+   face=dict(soft=18, eye=1.06, lipv=.48, nosed=1.10, bake=dict(eyebig=1.8, wide_L=.20, wide_R=.20, smile=.35), nosex=0.92, spread=1.06, bridge=0.03, prof=dict(nose=.43, mouth=.29, chin=.20, deep=.08), lipd=.03, fit=dict(nose=.62, mouth=.93, chin=1.62, top=1.62, mouthw=.78, face=2.06, jaw=1.64), bumps=[('eye', .12, -.42, .30, .15, .05, .02)]), wrinkle=.30,
+   brow=dict(z=1.12, th=.17, tilt=.50, arch=.34, drop=.22, len=2.35, x0=-.92, col=('#1a1210', '#2c1f1a'), n=900, rad=.00013), lash=dict(n=74, len=.46, rad=.00032, nlo=16, lenlo=.12, line=.0018, linec='#0e0807'), iris=dict(col='#5a3015', size=.58),
+   skinx=dict(red=.7, redc='#b8503c', lipc='#6a2422', lipw=.8, rough=.42, shadow=('#4a2a22', .45)), hair=dict(col='#0e0a09', col2='#2e211b', grey='#7d7671', root='#1b1513'),
+   macro=dict(gender=0., age=.66, muscle=.45, weight=.58, proportions=.7, cupsize=.5, firmness=.55),
+   targets={'eyes/*-eye-scale-incr': .5, 'eyes/*-eye-height2-incr': .15, 'eyes/*-eye-corner2-up': .3, 'nose/nose-scale-horiz-decr': .1, 'nose/nose-hump-decr': .2, 'chin/chin-width-decr': .1, 'cheek/*-cheek-bones-incr': .7, 'cheek/*-cheek-volume-incr': .2, 'head/head-oval': .3, 'mouth/mouth-angles-up': .4, 'mouth/mouth-scale-horiz-incr': .15,
+     'mouth/mouth-lowerlip-volume-incr': .3, 'chin/chin-prominent-incr': .2},
+   skin='#b67e5a'),
+}
+
+from face import shape_face
+for c in CAST.values(): c['sculpt'] = shape_face(c)
+INFO = dict(hero='The strong young villager: woven vest, navy sampot, barefoot', maiden='The village maiden: pink blouse, ikat sampot, gold belt, plumeria', friend='The cheerful friend: linen shirt, brown sampot, red krama sash, sandals',
+            elder='The sly old man: bald crown, grey moustache, olive sampot, krama on the shoulder', madam='The wealthy lady: cream lace blouse, bronze brocade, floral sash, gold jewellery')

@@ -1,0 +1,4 @@
+*.blend1
+*.log
+*.tmp
+__pycache__/
